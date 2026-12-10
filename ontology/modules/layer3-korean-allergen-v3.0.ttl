@@ -1,0 +1,311 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix wd:      <http://www.wikidata.org/entity/> .
+@prefix ka:      <https://w3id.org/school-meal/korean-allergen#> .
+@base            <https://w3id.org/school-meal/korean-allergen> .
+
+<https://w3id.org/school-meal/korean-allergen>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://w3id.org/school-meal/korean-allergen/3.0> ;
+    owl:versionInfo "3.0"^^xsd:string ;
+    dcterms:title "레이어 3: 한국형 학교급식 알레르겐 코드표 (독립 모듈)"@ko ;
+    dcterms:title "Layer 3: Korean School Meal Allergen Code Layer (Standalone)"@en ;
+    dcterms:description "FATO 알레르겐을 완전히 삭제하고 대한민국 「학교급식법」 기반 19종 알레르겐(1~19번)만 독립 정의한 레이어 3 모듈. 각 알레르겐은 표시번호(ka:displayCode, 1~19 정수)를 필수 식별 키(owl:hasKey)로 가지며, 위키데이터와 rdfs:seeAlso로 참조 연계된다. 실제 급식·학생 데이터(ABox)는 포함하지 않고 19종 법정 기준 코드 마스터만 포함한다."@ko ;
+    dcterms:description "Standalone Layer 3 Korean school meal allergen module (FATO-free, no cross-layer imports). Contains the TBox and the 19 authoritative statutory Korean allergen master codes (1-19) with mandatory displayCode and Wikidata rdfs:seeAlso."@en ;
+    dcterms:creator "Team Vitamin (Na Hyunseok, Yang Hyojin, Choi Soyeon)"^^xsd:string ;
+    dcterms:created "2026-12-07"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "레이어 3: 한국형 알레르겐 레이어"@ko ;
+    rdfs:label "Layer 3: Korean Allergen Layer"@en .
+
+### Annotation Properties
+
+dcterms:title
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Title"@en ;
+    rdfs:label "제목"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 공식 제목."@ko .
+
+dcterms:description
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Description"@en ;
+    rdfs:label "설명"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 상세 설명."@ko .
+
+dcterms:creator
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Creator"@en ;
+    rdfs:label "작성자"@ko ;
+    rdfs:comment "온톨로지를 설계·구축한 팀 및 작성자."@ko .
+
+dcterms:created
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Date Created"@en ;
+    rdfs:label "생성일"@ko ;
+    rdfs:comment "온톨로지 생성 일자."@ko .
+
+dcterms:license
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "License"@en ;
+    rdfs:label "라이선스"@ko ;
+    rdfs:comment "온톨로지 배포 라이선스."@ko .
+
+dcterms:source
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Source"@en ;
+    rdfs:label "출처"@ko ;
+    rdfs:comment "데이터 인스턴스의 원천 자료 정보."@ko .
+
+### Object Properties
+
+ka:declaresAllergen
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain ka:AllergenDeclaration ;
+    rdfs:range ka:KoreanAllergen ;
+    rdfs:label "declares Korean allergen"@en ;
+    rdfs:label "한국형 알레르겐을 표시 선언함"@ko ;
+    rdfs:comment "식단표 알레르겐 표시 선언(주장)이 지칭하는 한국형 알레르겐(1~19번) 개체를 연결하는 객체 속성."@ko ;
+    rdfs:comment "Links an allergen declaration to the KoreanAllergen master code (1-19) it declares."@en .
+
+### Datatype Properties
+
+ka:displayCode
+    rdf:type owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ka:KoreanAllergen ;
+    rdfs:range xsd:integer ;
+    rdfs:label "display code (1-19)"@en ;
+    rdfs:label "알레르겐 표시번호 (1~19)"@ko ;
+    rdfs:comment "나이스(NEIS) 학교급식 식단표의 필수 표시번호(1~19 정수). ka:KoreanAllergen의 owl:hasKey 식별 키이다."@ko ;
+    rdfs:comment "Mandatory NEIS display code (integer 1-19), acting as owl:hasKey for ka:KoreanAllergen."@en .
+
+ka:declarationText
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain ka:AllergenDeclaration ;
+    rdfs:range xsd:string ;
+    rdfs:label "declaration text"@en ;
+    rdfs:label "식단표 표시 문구"@ko ;
+    rdfs:comment "급식 식단표에 표기된 알레르겐 표시 문구 문자열(예: '5. 대두')."@ko ;
+    rdfs:comment "Literal text string recorded on a school meal allergen declaration."@en .
+
+### Classes
+
+ka:KoreanAllergen
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty ka:displayCode ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange [ rdf:type rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:integer ] [ xsd:maxInclusive "19"^^xsd:integer ] ) ] ] ;
+    owl:disjointWith ka:AllergenDeclaration ;
+    owl:hasKey ( ka:displayCode ) ;
+    rdfs:label "Korean school meal allergen"@en ;
+    rdfs:label "한국형 학교급식 알레르겐"@ko ;
+    rdfs:comment "FATO 알레르겐을 대체하는 순수 한국형 19종 알레르겐 표시범주. 각 개체는 1~19 사이의 ka:displayCode 1개를 필수로 가지며 AllDifferent로 상호 구분된다."@ko ;
+    rdfs:comment "Independent Korean regulatory school meal allergen category (1-19), keyed by mandatory ka:displayCode."@en .
+
+ka:AllergenDeclaration
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty ka:declaresAllergen ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ka:KoreanAllergen ] ;
+    owl:disjointWith ka:KoreanAllergen ;
+    rdfs:label "Korean allergen declaration"@en ;
+    rdfs:label "학교급식 알레르겐 표시 선언"@ko ;
+    rdfs:comment "OntoClean ~R 정보 객체(주장). 식단표 표시 행위를 실제 식품·원재료 함유 사실과 분리하기 위해 독립 정의한다."@ko ;
+    rdfs:comment "Information object (claim) representing an allergen declaration on a school meal menu."@en .
+
+### Named Individuals
+
+ka:allergen01
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Eggs"@en ;
+    rdfs:label "난류"@ko ;
+    ka:displayCode "1"^^xsd:integer ;
+    rdfs:seeAlso wd:Q93189 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 1번(난류). 가금류 알 전반을 포괄하는 제도적 범주로 위키데이터 Q93189(egg as food)와 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #1 (Eggs), linked to Wikidata Q93189 via rdfs:seeAlso."@en .
+
+ka:allergen02
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Milk"@en ;
+    rdfs:label "우유"@ko ;
+    ka:displayCode "2"^^xsd:integer ;
+    rdfs:seeAlso wd:Q8495 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 2번(우유). 위키데이터 Q8495(포유류 젖 전반)와 국내 법정 표시범주 간 포괄 범위 차이가 있어 owl:sameAs 대신 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #2 (Milk); linked via rdfs:seeAlso due to granularity difference with Wikidata Q8495 (mammal milk)."@en .
+
+ka:allergen03
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Buckwheat"@en ;
+    rdfs:label "메밀"@ko ;
+    ka:displayCode "3"^^xsd:integer ;
+    rdfs:seeAlso wd:Q4536337 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 3번(메밀). 위키데이터 Q4536337(buckwheat seed)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #3 (Buckwheat), linked to Wikidata Q4536337 via rdfs:seeAlso."@en .
+
+ka:allergen04
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Peanuts"@en ;
+    rdfs:label "땅콩"@ko ;
+    ka:displayCode "4"^^xsd:integer ;
+    rdfs:seeAlso wd:Q37383 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 4번(땅콩). 위키데이터 Q37383은 생물 분류군(taxon)으로 모델링되어 있어 owl:sameAs 대신 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #4 (Peanuts); linked via rdfs:seeAlso because Wikidata Q37383 is modelled as a biological taxon."@en .
+
+ka:allergen05
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Soybeans"@en ;
+    rdfs:label "대두"@ko ;
+    ka:displayCode "5"^^xsd:integer ;
+    rdfs:seeAlso wd:Q11006 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 5번(대두). 위키데이터 Q11006은 생물 분류군(taxon)으로 모델링되어 있어 owl:sameAs 대신 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #5 (Soybeans); linked via rdfs:seeAlso because Wikidata Q11006 is modelled as a biological taxon."@en .
+
+ka:allergen06
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Wheat"@en ;
+    rdfs:label "밀"@ko ;
+    ka:displayCode "6"^^xsd:integer ;
+    rdfs:seeAlso wd:Q15645384 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 6번(밀). 위키데이터 Q15645384(wheat grain)와 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #6 (Wheat), linked to Wikidata Q15645384 via rdfs:seeAlso."@en .
+
+ka:allergen07
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Mackerel"@en ;
+    rdfs:label "고등어"@ko ;
+    ka:displayCode "7"^^xsd:integer ;
+    rdfs:seeAlso wd:Q6724433 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 7번(고등어). 위키데이터 Q6724433(mackerel as food)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #7 (Mackerel), linked to Wikidata Q6724433 via rdfs:seeAlso."@en .
+
+ka:allergen08
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Crab"@en ;
+    rdfs:label "게"@ko ;
+    ka:displayCode "8"^^xsd:integer ;
+    rdfs:seeAlso wd:Q16033394 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 8번(게). 위키데이터 Q16033394는 생물 일반명칭 개념이므로 owl:sameAs 대신 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #8 (Crab); linked via rdfs:seeAlso because Wikidata Q16033394 denotes organisms by common name."@en .
+
+ka:allergen09
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Shrimp"@en ;
+    rdfs:label "새우"@ko ;
+    ka:displayCode "9"^^xsd:integer ;
+    rdfs:seeAlso wd:Q7504001 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 9번(새우). 위키데이터 Q7504001(shrimp and prawn as food)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #9 (Shrimp), linked to Wikidata Q7504001 via rdfs:seeAlso."@en .
+
+ka:allergen10
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Pork"@en ;
+    rdfs:label "돼지고기"@ko ;
+    ka:displayCode "10"^^xsd:integer ;
+    rdfs:seeAlso wd:Q191768 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 10번(돼지고기). 위키데이터 Q191768(pork)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #10 (Pork), linked to Wikidata Q191768 via rdfs:seeAlso."@en .
+
+ka:allergen11
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Peaches"@en ;
+    rdfs:label "복숭아"@ko ;
+    ka:displayCode "11"^^xsd:integer ;
+    rdfs:seeAlso wd:Q13202263 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 11번(복숭아). 위키데이터 Q13202263(peach fruit)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #11 (Peaches), linked to Wikidata Q13202263 via rdfs:seeAlso."@en .
+
+ka:allergen12
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Tomatoes"@en ;
+    rdfs:label "토마토"@ko ;
+    ka:displayCode "12"^^xsd:integer ;
+    rdfs:seeAlso wd:Q20638126 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 12번(토마토). 위키데이터 Q20638126(tomato)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #12 (Tomatoes), linked to Wikidata Q20638126 via rdfs:seeAlso."@en .
+
+ka:allergen13
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Sulfites"@en ;
+    rdfs:label "아황산류"@ko ;
+    ka:displayCode "13"^^xsd:integer ;
+    rdfs:seeAlso wd:Q76014098 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 13번(아황산류). 식품이 아닌 화학물질군·식품첨가물 범주이므로 위키데이터 Q76014098(sulfite)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #13 (Sulfites); chemical entity/food additive class linked to Wikidata Q76014098 via rdfs:seeAlso."@en .
+
+ka:allergen14
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Walnuts"@en ;
+    rdfs:label "호두"@ko ;
+    ka:displayCode "14"^^xsd:integer ;
+    rdfs:seeAlso wd:Q208021 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 14번(호두). 위키데이터 Q208021(walnut)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #14 (Walnuts), linked to Wikidata Q208021 via rdfs:seeAlso."@en .
+
+ka:allergen15
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Chicken"@en ;
+    rdfs:label "닭고기"@ko ;
+    ka:displayCode "15"^^xsd:integer ;
+    rdfs:seeAlso wd:Q864693 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 15번(닭고기). 위키데이터 Q864693(chicken as food)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #15 (Chicken), linked to Wikidata Q864693 via rdfs:seeAlso."@en .
+
+ka:allergen16
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Beef"@en ;
+    rdfs:label "쇠고기"@ko ;
+    ka:displayCode "16"^^xsd:integer ;
+    rdfs:seeAlso wd:Q192628 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 16번(쇠고기). 위키데이터 Q192628(beef)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #16 (Beef), linked to Wikidata Q192628 via rdfs:seeAlso."@en .
+
+ka:allergen17
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Squid"@en ;
+    rdfs:label "오징어"@ko ;
+    ka:displayCode "17"^^xsd:integer ;
+    rdfs:seeAlso wd:Q550774 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 17번(오징어). 위키데이터 Q550774(squid as food)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #17 (Squid), linked to Wikidata Q550774 via rdfs:seeAlso."@en .
+
+ka:allergen18
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Molluscan shellfish"@en ;
+    rdfs:label "조개류"@ko ;
+    ka:displayCode "18"^^xsd:integer ;
+    rdfs:seeAlso wd:Q17198542 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 18번(조개류). 한국 학교급식 표시체계에서 굴·전복·홍합 등을 포괄하는 범주로, 위키데이터 패류(Q17198542)와 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #18 (Molluscan shellfish, including oyster, abalone, and mussel), linked to Wikidata Q17198542 via rdfs:seeAlso."@en .
+
+ka:allergen19
+    rdf:type owl:NamedIndividual, ka:KoreanAllergen ;
+    rdfs:label "Pine nuts"@en ;
+    rdfs:label "잣"@ko ;
+    ka:displayCode "19"^^xsd:integer ;
+    rdfs:seeAlso wd:Q212933 ;
+    rdfs:comment "대한민국 학교급식 알레르기 표시번호 19번(잣). 위키데이터 Q212933(pine nut)과 rdfs:seeAlso로 참조 연계함."@ko ;
+    rdfs:comment "Korean school meal allergen display category #19 (Pine nuts), linked to Wikidata Q212933 via rdfs:seeAlso."@en .
+
+### General Axioms
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers (
+        ka:allergen01
+        ka:allergen02
+        ka:allergen03
+        ka:allergen04
+        ka:allergen05
+        ka:allergen06
+        ka:allergen07
+        ka:allergen08
+        ka:allergen09
+        ka:allergen10
+        ka:allergen11
+        ka:allergen12
+        ka:allergen13
+        ka:allergen14
+        ka:allergen15
+        ka:allergen16
+        ka:allergen17
+        ka:allergen18
+        ka:allergen19
+    )
+] .

@@ -1,0 +1,213 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sch:     <https://w3id.org/school-meal/school#> .
+@base            <https://w3id.org/school-meal/school> .
+
+<https://w3id.org/school-meal/school>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://w3id.org/school-meal/school/3.0> ;
+    owl:versionInfo "3.0"^^xsd:string ;
+    dcterms:title "레이어 2: 학교 및 급식 운영 스키마 (독립 TBox)"@ko ;
+    dcterms:title "Layer 2: School and School Meal Schema (Standalone TBox)"@en ;
+    dcterms:description "타 레이어와 완전히 분리된 순수 학교·급식 TBox 모듈(owl:imports 없음, 인스턴스 0건). 학교 레이어 내부에 급식 식단·식사 구분·급식 메뉴·대체 메뉴 후보를 포함하며, 모든 학교는 나이스 7자리 표준학교코드(sch:neisSchoolCode)를 필수로 가진다. 향후 초·중·고·특수학교 등 학교급 분류 확장 및 위키데이터 학교 개체 연계(rdfs:seeAlso)를 독립적으로 수행할 수 있다."@ko ;
+    dcterms:description "Standalone Layer 2 School & School Meal TBox module (no cross-layer imports, 0 ABox instances). Enforces mandatory NEIS 7-digit school code (owl:hasKey) and supports independent extension of school taxonomies and Wikidata school links."@en ;
+    dcterms:creator "Team Vitamin (Na Hyunseok, Yang Hyojin, Choi Soyeon)"^^xsd:string ;
+    dcterms:created "2026-12-07"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "레이어 2: 학교·급식 스키마"@ko ;
+    rdfs:label "Layer 2: School & Meal Schema"@en .
+
+### Annotation Properties
+
+dcterms:title
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Title"@en ;
+    rdfs:label "제목"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 공식 제목."@ko .
+
+dcterms:description
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Description"@en ;
+    rdfs:label "설명"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 상세 설명."@ko .
+
+dcterms:creator
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Creator"@en ;
+    rdfs:label "작성자"@ko ;
+    rdfs:comment "온톨로지를 설계·구축한 팀 및 작성자."@ko .
+
+dcterms:created
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Date Created"@en ;
+    rdfs:label "생성일"@ko ;
+    rdfs:comment "온톨로지 생성 일자."@ko .
+
+dcterms:license
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "License"@en ;
+    rdfs:label "라이선스"@ko ;
+    rdfs:comment "온톨로지 배포 라이선스."@ko .
+
+dcterms:source
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Source"@en ;
+    rdfs:label "출처"@ko ;
+    rdfs:comment "데이터 인스턴스의 원천 자료 정보."@ko .
+
+### Object Properties
+
+sch:hasMealPlan
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain sch:School ;
+    rdfs:range sch:MealPlan ;
+    rdfs:label "has meal plan"@en ;
+    rdfs:label "급식 식단을 운영함"@ko ;
+    rdfs:comment "학교가 일자·식사 구분별로 운영하는 급식 식단을 연결하는 객체 속성."@ko ;
+    rdfs:comment "Connects a school to a daily meal plan it operates."@en .
+
+sch:hasMealType
+    rdf:type owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain sch:MealPlan ;
+    rdfs:range sch:MealType ;
+    rdfs:label "has meal type"@en ;
+    rdfs:label "식사 구분을 가짐"@ko ;
+    rdfs:comment "급식 식단의 제공 시간대 구분(조식·중식·석식)을 지정하는 함수적 객체 속성."@ko ;
+    rdfs:comment "Functional property assigning a meal type (breakfast, lunch, dinner) to a meal plan."@en .
+
+sch:includesMenuItem
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain sch:MealPlan ;
+    rdfs:range sch:MenuItem ;
+    rdfs:label "includes menu item"@en ;
+    rdfs:label "급식 메뉴를 포함함"@ko ;
+    rdfs:comment "특정 일자 급식 식단에 편성된 개별 급식 메뉴 항목을 연결하는 객체 속성."@ko ;
+    rdfs:comment "Connects a meal plan to each individual menu item served in that meal."@en .
+
+sch:hasAlternativeMenu
+    rdf:type owl:ObjectProperty, owl:IrreflexiveProperty ;
+    rdfs:domain sch:MenuItem ;
+    rdfs:range sch:MenuItem ;
+    rdfs:label "has alternative menu"@en ;
+    rdfs:label "대체 메뉴 후보를 가짐"@ko ;
+    rdfs:comment "OntoClean ~R +D 역할 관계. 특정 급식 메뉴를 대체할 수 있는 후보 급식 메뉴를 연결하는 비반사 객체 속성."@ko ;
+    rdfs:comment "Irreflexive role relation linking a menu item to candidate alternative menu items."@en .
+
+### Datatype Properties
+
+sch:neisSchoolCode
+    rdf:type owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain sch:School ;
+    rdfs:range xsd:string ;
+    rdfs:label "NEIS standard school code"@en ;
+    rdfs:label "나이스 표준학교코드"@ko ;
+    rdfs:comment "교육부 나이스(NEIS)에서 부여하는 필수 7자리 표준학교코드(SD_SCHUL_CODE). sch:School의 owl:hasKey 식별 키로 사용된다."@ko ;
+    rdfs:comment "Mandatory 7-digit NEIS standard school code (SD_SCHUL_CODE), acting as owl:hasKey for sch:School."@en .
+
+sch:mealDate
+    rdf:type owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain sch:MealPlan ;
+    rdfs:range xsd:date ;
+    rdfs:label "meal date"@en ;
+    rdfs:label "급식일자"@ko ;
+    rdfs:comment "급식 식단이 제공되는 날짜(YYYY-MM-DD, xsd:date)."@ko ;
+    rdfs:comment "ISO date on which a school meal plan is served."@en .
+
+sch:menuId
+    rdf:type owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain sch:MenuItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "menu ID"@en ;
+    rdfs:label "메뉴 식별자"@ko ;
+    rdfs:comment "전처리된 급식 식단 데이터에서 개별 메뉴 항목에 부여된 고유 식별자."@ko ;
+    rdfs:comment "Unique identifier assigned to each school menu item record."@en .
+
+sch:allergenInfoStatus
+    rdf:type owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain sch:MenuItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "allergen info status"@en ;
+    rdfs:label "알레르겐 표시 정보 상태"@ko ;
+    rdfs:comment "급식 메뉴의 알레르기 번호 기재 상태('declared': 표시 존재, 'unreported': 미표기·확인 불가)."@ko ;
+    rdfs:comment "Reporting status of allergen codes on the menu ('declared' or 'unreported')."@en .
+
+### Classes
+
+sch:School
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty sch:neisSchoolCode ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] ;
+    owl:hasKey ( sch:neisSchoolCode ) ;
+    rdfs:label "School"@en ;
+    rdfs:label "학교"@ko ;
+    rdfs:comment "OntoClean +R +O (kind). 나이스 표준학교코드(sch:neisSchoolCode)를 필수로 가지며, 학교급 분류(초·중·고 등) 확장 및 위키데이터 학교 개체(rdfs:seeAlso) 연계의 기준이 되는 백본 클래스."@ko ;
+    rdfs:comment "OntoClean kind (+R +O) keyed by mandatory sch:neisSchoolCode; extensible for school-level taxonomies and Wikidata school references."@en .
+
+sch:MealPlan
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty sch:mealDate ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:date ] ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty sch:hasMealType ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass sch:MealType ] ;
+    rdfs:label "School meal plan"@en ;
+    rdfs:label "학교 급식 식단"@ko ;
+    rdfs:comment "OntoClean +R +O (kind). 학교 레이어 내부에서 일자·식사 구분 단위로 운영되는 급식 식단."@ko ;
+    rdfs:comment "Scheduled school meal plan identified by date and meal type within the School layer."@en .
+
+sch:MealType
+    rdf:type owl:Class ;
+    rdfs:label "Meal type"@en ;
+    rdfs:label "식사 구분"@ko ;
+    rdfs:comment "학교급식의 제공 시간대 구분(조식·중식·석식) 상위 클래스."@ko ;
+    rdfs:comment "Superclass categorizing school meal service times (Breakfast, Lunch, Dinner)."@en .
+
+sch:Breakfast
+    rdf:type owl:Class ;
+    rdfs:subClassOf sch:MealType ;
+    rdfs:label "Breakfast"@en ;
+    rdfs:label "조식"@ko ;
+    rdfs:comment "아침 시간대에 제공되는 학교급식 식사 구분."@ko ;
+    rdfs:comment "Breakfast meal type subclass."@en .
+
+sch:Lunch
+    rdf:type owl:Class ;
+    rdfs:subClassOf sch:MealType ;
+    rdfs:label "Lunch"@en ;
+    rdfs:label "중식"@ko ;
+    rdfs:comment "점심 시간대에 제공되는 학교급식 식사 구분."@ko ;
+    rdfs:comment "Lunch meal type subclass."@en .
+
+sch:Dinner
+    rdf:type owl:Class ;
+    rdfs:subClassOf sch:MealType ;
+    rdfs:label "Dinner"@en ;
+    rdfs:label "석식"@ko ;
+    rdfs:comment "저녁 시간대에 제공되는 학교급식 식사 구분."@ko ;
+    rdfs:comment "Dinner meal type subclass."@en .
+
+sch:MenuItem
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty sch:menuId ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] ;
+    rdfs:label "School menu item"@en ;
+    rdfs:label "학교 급식 메뉴"@ko ;
+    rdfs:comment "OntoClean +R +O (kind). 특정 급식 식단 또는 대체 메뉴 후보로 편성된 개별 메뉴 항목."@ko ;
+    rdfs:comment "Individual scheduled or candidate alternative menu item in a school meal service."@en .
+
+### General Axioms
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members (
+        sch:Breakfast
+        sch:Lunch
+        sch:Dinner
+    )
+] .
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members (
+        sch:School
+        sch:MealPlan
+        sch:MealType
+        sch:MenuItem
+    )
+] .

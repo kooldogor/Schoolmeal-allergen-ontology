@@ -1,0 +1,113 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix stu:     <https://w3id.org/school-meal/student#> .
+@base            <https://w3id.org/school-meal/student> .
+
+<https://w3id.org/school-meal/student>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://w3id.org/school-meal/student/3.0> ;
+    owl:versionInfo "3.0"^^xsd:string ;
+    dcterms:title "레이어 1: 학생 알레르기 스키마 (독립 TBox)"@ko ;
+    dcterms:title "Layer 1: Student Allergy Schema (Standalone TBox)"@en ;
+    dcterms:description "타 레이어와 완전히 분리된 순수 학생 TBox 모듈(owl:imports 없음, 인스턴스 0건). 향후 초·중·고 학생, 학년, 전입생 등 학생 세부 분류를 독립적으로 확장할 수 있으며, 나이스 고유 학생 ID(stu:neisStudentId) 필수 키와 알레르기 코드(1~19 또는 해당없음 0) 배타 규칙을 정의한다."@ko ;
+    dcterms:description "Standalone Layer 1 Student TBox module (no cross-layer imports, 0 ABox instances), independently extensible for student taxonomies. Enforces mandatory NEIS student ID (owl:hasKey) and exclusive allergy status coding (1-19 vs 0)."@en ;
+    dcterms:creator "Team Vitamin (Na Hyunseok, Yang Hyojin, Choi Soyeon)"^^xsd:string ;
+    dcterms:created "2026-12-07"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "레이어 1: 학생 스키마"@ko ;
+    rdfs:label "Layer 1: Student Schema"@en .
+
+### Annotation Properties
+
+dcterms:title
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Title"@en ;
+    rdfs:label "제목"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 공식 제목."@ko .
+
+dcterms:description
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Description"@en ;
+    rdfs:label "설명"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 상세 설명."@ko .
+
+dcterms:creator
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Creator"@en ;
+    rdfs:label "작성자"@ko ;
+    rdfs:comment "온톨로지를 설계·구축한 팀 및 작성자."@ko .
+
+dcterms:created
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Date Created"@en ;
+    rdfs:label "생성일"@ko ;
+    rdfs:comment "온톨로지 생성 일자."@ko .
+
+dcterms:license
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "License"@en ;
+    rdfs:label "라이선스"@ko ;
+    rdfs:comment "온톨로지 배포 라이선스."@ko .
+
+dcterms:source
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Source"@en ;
+    rdfs:label "출처"@ko ;
+    rdfs:comment "데이터 인스턴스의 원천 자료 정보."@ko .
+
+### Datatype Properties
+
+stu:neisStudentId
+    rdf:type owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain stu:Student ;
+    rdfs:range xsd:string ;
+    rdfs:label "NEIS unique student ID"@en ;
+    rdfs:label "나이스 학생 고유 ID"@ko ;
+    rdfs:comment "나이스(NEIS) 시스템에서 학생에게 부여하는 필수 고유 식별자(익명화 코드). stu:Student의 owl:hasKey 식별 키이다."@ko ;
+    rdfs:comment "Mandatory unique student identifier assigned by NEIS (anonymized for privacy), acting as owl:hasKey for stu:Student."@en .
+
+stu:studentAllergyCode
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain stu:Student ;
+    rdfs:range xsd:integer ;
+    rdfs:label "student allergy code (0 or 1-19)"@en ;
+    rdfs:label "학생 알레르기 코드 (0 또는 1~19)"@ko ;
+    rdfs:comment "학생의 알레르기 보유 상태를 명시하는 필수 정수 코드. 보유 시 1~19번을, 해당사항이 없으면 반드시 0을 단독 표기한다."@ko ;
+    rdfs:comment "Mandatory integer code (0..19): 1-19 for avoided allergens, or exclusively 0 when no allergy applies."@en .
+
+### Classes
+
+stu:Student
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty stu:neisStudentId ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty stu:studentAllergyCode ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange [ rdf:type rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions ( [ xsd:minInclusive "0"^^xsd:integer ] [ xsd:maxInclusive "19"^^xsd:integer ] ) ] ] ;
+    owl:hasKey ( stu:neisStudentId ) ;
+    rdfs:label "Student"@en ;
+    rdfs:label "학생"@ko ;
+    rdfs:comment "OntoClean +R +O (kind). 개인정보 최소화 원칙에 따라 나이스 고유 학생 ID와 알레르기 보유 코드(0 또는 1~19)만 관리하는 독립 학생 백본 클래스. 타 기관/연구자가 학생 하위 분류를 자유롭게 확장할 수 있다."@ko ;
+    rdfs:comment "OntoClean kind (+R +O) representing a student keyed by mandatory stu:neisStudentId, scoped to allergy status and independently extensible."@en .
+
+stu:AllergicStudent
+    rdf:type owl:Class ;
+    rdfs:subClassOf stu:Student ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty stu:studentAllergyCode ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange [ rdf:type rdfs:Datatype ; owl:onDatatype xsd:integer ; owl:withRestrictions ( [ xsd:minInclusive "1"^^xsd:integer ] [ xsd:maxInclusive "19"^^xsd:integer ] ) ] ] ;
+    rdfs:subClassOf [ rdf:type owl:Class ; owl:complementOf [ rdf:type owl:Restriction ; owl:onProperty stu:studentAllergyCode ; owl:hasValue "0"^^xsd:integer ] ] ;
+    owl:disjointWith stu:AllergyFreeStudent ;
+    rdfs:label "Allergic student (codes 1-19)"@en ;
+    rdfs:label "알레르기 보유 학생 (1~19)"@ko ;
+    rdfs:comment "1~19번 알레르겐 코드 중 1개 이상을 보유하며 코드 0을 가질 수 없는 학생 하위 클래스."@ko ;
+    rdfs:comment "Student subclass possessing one or more allergen codes (1-19) and prohibited from carrying code 0."@en .
+
+stu:AllergyFreeStudent
+    rdf:type owl:Class ;
+    rdfs:subClassOf stu:Student ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty stu:studentAllergyCode ; owl:hasValue "0"^^xsd:integer ] ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty stu:studentAllergyCode ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:integer ] ;
+    owl:disjointWith stu:AllergicStudent ;
+    rdfs:label "Allergy-free student (code 0)"@en ;
+    rdfs:label "알레르기 해당사항 없음 학생 (코드 0)"@ko ;
+    rdfs:comment "알레르기 해당사항이 없어 stu:studentAllergyCode를 반드시 0으로 단독 표기하는 학생 하위 클래스."@ko ;
+    rdfs:comment "Student subclass with no applicable allergies, explicitly coded with stu:studentAllergyCode = 0 (max 1)."@en .

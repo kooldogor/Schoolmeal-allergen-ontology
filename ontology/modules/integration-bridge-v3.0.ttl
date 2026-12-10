@@ -1,0 +1,143 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix stu:     <https://w3id.org/school-meal/student#> .
+@prefix sch:     <https://w3id.org/school-meal/school#> .
+@prefix ka:      <https://w3id.org/school-meal/korean-allergen#> .
+@prefix fp:      <https://w3id.org/school-meal/food-product#> .
+@prefix smi:     <https://w3id.org/school-meal/integration#> .
+@base            <https://w3id.org/school-meal/integration> .
+
+<https://w3id.org/school-meal/integration>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://w3id.org/school-meal/integration/3.0> ;
+    owl:imports <https://w3id.org/school-meal/student> ;
+    owl:imports <https://w3id.org/school-meal/school> ;
+    owl:imports <https://w3id.org/school-meal/korean-allergen> ;
+    owl:imports <https://w3id.org/school-meal/food-product> ;
+    owl:versionInfo "3.0"^^xsd:string ;
+    dcterms:title "학교급식 알레르기 4-Layer 통합 브리지 모듈"@ko ;
+    dcterms:title "School Meal Allergy 4-Layer Integration Bridge Module"@en ;
+    dcterms:description "독립적으로 설계·확장 가능한 4개 레이어(Layer 1 학생, Layer 2 학교·급식, Layer 3 한국형 알레르겐, Layer 4 푸드프로덕트)를 하나로 통합하는 브리지 온톨로지(ABox 인스턴스 0건). 레이어 간 연결 속성 5개(smi:attendsSchool, smi:avoidsAllergen, smi:providesFoodProduct, smi:containsAllergen, smi:hasAllergenDeclaration)와 교차 레이어 배타 공리만을 담당한다."@ko ;
+    dcterms:description "Bridge ontology integrating the 4 independent core layers (Student, School & Meal, Korean Allergen, Food Product) via 5 cross-layer linking properties and cross-layer disjointness/cardinality axioms, without mixing domain ABox data."@en ;
+    dcterms:creator "Team Vitamin (Na Hyunseok, Yang Hyojin, Choi Soyeon)"^^xsd:string ;
+    dcterms:created "2026-12-07"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "4-Layer 통합 브리지 모듈 (smi:)"@ko ;
+    rdfs:label "4-Layer Integration Bridge Module (smi:)"@en .
+
+### Annotation Properties
+
+dcterms:title
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Title"@en ;
+    rdfs:label "제목"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 공식 제목."@ko .
+
+dcterms:description
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Description"@en ;
+    rdfs:label "설명"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 상세 설명."@ko .
+
+dcterms:creator
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Creator"@en ;
+    rdfs:label "작성자"@ko ;
+    rdfs:comment "온톨로지를 설계·구축한 팀 및 작성자."@ko .
+
+dcterms:created
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Date Created"@en ;
+    rdfs:label "생성일"@ko ;
+    rdfs:comment "온톨로지 생성 일자."@ko .
+
+dcterms:license
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "License"@en ;
+    rdfs:label "라이선스"@ko ;
+    rdfs:comment "온톨로지 배포 라이선스."@ko .
+
+dcterms:source
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Source"@en ;
+    rdfs:label "출처"@ko ;
+    rdfs:comment "데이터 인스턴스의 원천 자료 정보."@ko .
+
+### Object Properties
+
+smi:attendsSchool
+    rdf:type owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain stu:Student ;
+    rdfs:range sch:School ;
+    rdfs:label "attends school"@en ;
+    rdfs:label "소속 학교 (L1→L2)"@ko ;
+    rdfs:comment "Layer 1 학생과 Layer 2 소속 학교를 연결하는 브리지 객체 속성."@ko ;
+    rdfs:comment "Bridge property linking a Layer 1 Student to their Layer 2 School."@en .
+
+smi:avoidsAllergen
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain stu:Student ;
+    rdfs:range ka:KoreanAllergen ;
+    rdfs:label "avoids Korean allergen"@en ;
+    rdfs:label "회피 대상 알레르겐 (L1→L3)"@ko ;
+    rdfs:comment "Layer 1 알레르기 보유 학생(stu:AllergicStudent)과 Layer 3 한국형 알레르겐(1~19번)을 연결하는 브리지 속성. 코드 0 학생은 0건을 가진다."@ko ;
+    rdfs:comment "Bridge property linking a Layer 1 allergic student to Layer 3 KoreanAllergen categories (1-19)."@en .
+
+smi:providesFoodProduct
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain sch:MenuItem ;
+    rdfs:range fp:FoodProduct ;
+    rdfs:label "provides food product"@en ;
+    rdfs:label "식품 제품을 제공함 (L2→L4)"@ko ;
+    rdfs:comment "Layer 2 급식 메뉴 항목이 제공하는 Layer 4 식품 제품을 연결하는 브리지 속성."@ko ;
+    rdfs:comment "Bridge property linking a Layer 2 school MenuItem to its Layer 4 FoodProduct."@en .
+
+smi:containsAllergen
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fp:FoodProduct ;
+    rdfs:range ka:KoreanAllergen ;
+    rdfs:label "contains Korean allergen"@en ;
+    rdfs:label "한국형 알레르겐을 실제 포함함 (L4→L3, 사실)"@ko ;
+    rdfs:comment "Layer 4 식품 제품에 원재료 구성상 실제 포함된 Layer 3 한국형 알레르겐(사실 층위)을 연결하는 브리지 속성."@ko ;
+    rdfs:comment "Fact-layer bridge property linking a Layer 4 FoodProduct to the Layer 3 KoreanAllergen it actually contains."@en .
+
+smi:hasAllergenDeclaration
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fp:FoodProduct ;
+    rdfs:range ka:AllergenDeclaration ;
+    rdfs:label "has allergen declaration"@en ;
+    rdfs:label "알레르겐 표시 선언을 보유함 (L4→L3, 주장)"@ko ;
+    rdfs:comment "Layer 4 식품 제품에 부여된 Layer 3 식단표 알레르겐 표시 선언(주장 층위)을 연결하는 브리지 속성."@ko ;
+    rdfs:comment "Claim-layer bridge property linking a Layer 4 FoodProduct to a Layer 3 AllergenDeclaration."@en .
+
+### Cross-Layer Class Axioms
+
+stu:AllergicStudent
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty smi:avoidsAllergen ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ka:KoreanAllergen ] .
+
+stu:AllergyFreeStudent
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty smi:avoidsAllergen ; owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass ka:KoreanAllergen ] .
+
+sch:MenuItem
+    rdf:type owl:Class ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ; owl:onProperty smi:providesFoodProduct ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass fp:FoodProduct ] .
+
+### General Axioms
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members (
+        stu:Student
+        sch:School
+        sch:MealPlan
+        sch:MealType
+        sch:MenuItem
+        ka:KoreanAllergen
+        ka:AllergenDeclaration
+        fp:FoodProduct
+    )
+] .

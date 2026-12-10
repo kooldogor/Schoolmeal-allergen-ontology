@@ -1,0 +1,117 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gs1:     <https://gs1.org/voc/> .
+@prefix fp:      <https://w3id.org/school-meal/food-product#> .
+@base            <https://w3id.org/school-meal/food-product> .
+
+<https://w3id.org/school-meal/food-product>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://w3id.org/school-meal/food-product/3.0> ;
+    owl:versionInfo "3.0"^^xsd:string ;
+    dcterms:title "레이어 4: 푸드프로덕트 및 복합 원재료 스키마 (독립 TBox)"@ko ;
+    dcterms:title "Layer 4: Food Product and Compound Ingredient Schema (Standalone TBox)"@en ;
+    dcterms:description "타 레이어와 완전히 분리된 순수 푸드프로덕트 TBox 모듈(owl:imports 없음, 인스턴스 0건). 식품 제품(fp:FoodProduct), 복합 식재료 제품(fp:CompoundFoodProduct) 및 원재료 역할 관계(fp:hasIngredient/fp:usedAsIngredientIn/fp:hasComponent)를 정의하며, 향후 식품공전 분류나 가공식품·식재료 세부 분류를 독립적으로 확장할 수 있다."@ko ;
+    dcterms:description "Standalone Layer 4 Food Product TBox module (no cross-layer imports, 0 ABox instances), independently extensible for food and ingredient taxonomies."@en ;
+    dcterms:creator "Team Vitamin (Na Hyunseok, Yang Hyojin, Choi Soyeon)"^^xsd:string ;
+    dcterms:created "2026-12-07"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:label "레이어 4: 푸드프로덕트 스키마"@ko ;
+    rdfs:label "Layer 4: Food Product Schema"@en .
+
+### Annotation Properties
+
+dcterms:title
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Title"@en ;
+    rdfs:label "제목"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 공식 제목."@ko .
+
+dcterms:description
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Description"@en ;
+    rdfs:label "설명"@ko ;
+    rdfs:comment "온톨로지 또는 자원의 상세 설명."@ko .
+
+dcterms:creator
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Creator"@en ;
+    rdfs:label "작성자"@ko ;
+    rdfs:comment "온톨로지를 설계·구축한 팀 및 작성자."@ko .
+
+dcterms:created
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Date Created"@en ;
+    rdfs:label "생성일"@ko ;
+    rdfs:comment "온톨로지 생성 일자."@ko .
+
+dcterms:license
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "License"@en ;
+    rdfs:label "라이선스"@ko ;
+    rdfs:comment "온톨로지 배포 라이선스."@ko .
+
+dcterms:source
+    rdf:type owl:AnnotationProperty ;
+    rdfs:label "Source"@en ;
+    rdfs:label "출처"@ko ;
+    rdfs:comment "데이터 인스턴스의 원천 자료 정보."@ko .
+
+### Object Properties
+
+fp:hasIngredient
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf fp:usedAsIngredientIn ;
+    rdfs:domain fp:FoodProduct ;
+    rdfs:range fp:FoodProduct ;
+    rdfs:label "has ingredient"@en ;
+    rdfs:label "원재료로 포함함"@ko ;
+    rdfs:comment "식품 제품이 다른 식품 제품을 원재료로 포함하는 관계(fp:usedAsIngredientIn의 역관계)."@ko ;
+    rdfs:comment "Relates a food product to another food product used as its ingredient."@en .
+
+fp:usedAsIngredientIn
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf fp:hasIngredient ;
+    rdfs:domain fp:FoodProduct ;
+    rdfs:range fp:FoodProduct ;
+    rdfs:label "used as ingredient in"@en ;
+    rdfs:label "원재료로 들어감"@ko ;
+    rdfs:comment "OntoClean ~R +D 역할 관계. 원재료 사용 맥락을 독립 클래스 대신 객체 속성으로 표현한다."@ko ;
+    rdfs:comment "OntoClean role relation indicating that a food product is used as an ingredient in another food product."@en .
+
+fp:hasComponent
+    rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf fp:hasIngredient ;
+    rdfs:domain fp:CompoundFoodProduct ;
+    rdfs:range fp:FoodProduct ;
+    rdfs:label "has component"@en ;
+    rdfs:label "구성성분을 포함함"@ko ;
+    rdfs:comment "복합 식재료 제품에 포함된 세부 구성성분을 연결하는 fp:hasIngredient의 하위 속성."@ko ;
+    rdfs:comment "Subproperty of fp:hasIngredient connecting a compound food product to its constituent food products."@en .
+
+### Classes
+
+gs1:Product
+    rdf:type owl:Class ;
+    rdfs:label "Product (GS1 reference)"@en ;
+    rdfs:label "제품 (GS1 참조)"@ko ;
+    rdfs:comment "GS1 어휘(gs1.org/voc/Product)의 거래 상품 개념을 참조하는 외부 상위 클래스 스텁."@ko ;
+    rdfs:comment "External reference stub for GS1 Product."@en .
+
+fp:FoodProduct
+    rdf:type owl:Class ;
+    rdfs:subClassOf gs1:Product ;
+    rdfs:label "Food product"@en ;
+    rdfs:label "식품 제품"@ko ;
+    rdfs:comment "OntoClean +R +O (kind). 급식 요리·가공품·식재료로 유통·조리되는 식품 제품 백본 클래스."@ko ;
+    rdfs:comment "OntoClean kind (+R +O) representing a food dish, processed food, or ingredient product."@en .
+
+fp:CompoundFoodProduct
+    rdf:type owl:Class ;
+    rdfs:subClassOf fp:FoodProduct ;
+    rdfs:label "Compound food product"@en ;
+    rdfs:label "복합 식재료 제품"@ko ;
+    rdfs:comment "OntoClean +R (subkind). 마요네즈·식빵·국간장·춘장처럼 복수의 원재료로 제조된 복합 식품 제품 유형."@ko ;
+    rdfs:comment "OntoClean subkind (+R) of FoodProduct denoting multi-component processed foods decomposed via fp:hasComponent."@en .
