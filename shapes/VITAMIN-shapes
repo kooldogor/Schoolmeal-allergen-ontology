@@ -1,0 +1,201 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix stu:     <https://w3id.org/school-meal/student#> .
+@prefix sch:     <https://w3id.org/school-meal/school#> .
+@prefix ka:      <https://w3id.org/school-meal/korean-allergen#> .
+@prefix fp:      <https://w3id.org/school-meal/food-product#> .
+@prefix smi:     <https://w3id.org/school-meal/integration#> .
+@prefix shapes:  <https://w3id.org/school-meal/shapes#> .
+
+# 1. Layer 1: 학생 제약 (CQ N3 - 코드 0 단독 vs 1~19 보유 상호 배타)
+shapes:StudentShape
+    a sh:NodeShape ;
+    sh:targetClass stu:Student ;
+    sh:property [
+        sh:path stu:neisStudentId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "[V1] 학생은 나이스 고유 학생 ID(stu:neisStudentId)를 정확히 1개 가져야 합니다." ;
+    ] ;
+    sh:property [
+        sh:path stu:studentAllergyCode ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 19 ;
+        sh:message "학생 알레르기 코드는 0~19 사이의 정수여야 합니다." ;
+    ] ;
+    sh:property [
+        sh:path smi:attendsSchool ;
+        sh:class sch:School ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "학생은 소속 학교(sch:School) 1곳에 연결되어야 합니다." ;
+    ] ;
+    sh:xone (
+        [
+            sh:property [
+                sh:path stu:studentAllergyCode ;
+                sh:minInclusive 1 ;
+                sh:maxInclusive 19 ;
+            ] ;
+            sh:property [
+                sh:path smi:avoidsAllergen ;
+                sh:class ka:KoreanAllergen ;
+                sh:minCount 1 ;
+            ] ;
+        ]
+        [
+            sh:property [
+                sh:path stu:studentAllergyCode ;
+                sh:hasValue 0 ;
+                sh:maxCount 1 ;
+            ] ;
+            sh:property [
+                sh:path smi:avoidsAllergen ;
+                sh:maxCount 0 ;
+            ] ;
+        ]
+    ) ;
+    sh:message "[V2/V3] 코드 0(해당없음)과 1~19(보유) 또는 회피 알레르겐 연결이 논리적으로 모순됩니다." .
+
+# 2. Layer 2: 학교 제약 (CQ N4 - 나이스 7자리 코드 및 식단 연결)
+shapes:SchoolShape
+    a sh:NodeShape ;
+    sh:targetClass sch:School ;
+    sh:property [
+        sh:path sch:neisSchoolCode ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[0-9]{7}$" ;
+        sh:message "[V4] 나이스 표준학교코드(sch:neisSchoolCode)는 7자리 숫자 문자열이어야 합니다." ;
+    ] ;
+    sh:property [
+        sh:path sch:hasMealPlan ;
+        sh:class sch:MealPlan ;
+        sh:minCount 1 ;
+        sh:message "학교는 최소 1개 이상의 급식 식단(sch:MealPlan)을 운영해야 합니다." ;
+    ] .
+
+# 3. Layer 2: 급식 식단 제약 (CQ N3, N4)
+shapes:MealPlanShape
+    a sh:NodeShape ;
+    sh:targetClass sch:MealPlan ;
+    sh:property [
+        sh:path sch:mealDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sch:hasMealType ;
+        sh:class sch:MealType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sch:includesMenuItem ;
+        sh:class sch:MenuItem ;
+        sh:minCount 1 ;
+    ] .
+
+# 4. Layer 2: 급식 메뉴 제약 (CQ N2, N3, N4, N5 - 표기 상태 & 대체 메뉴 타입)
+shapes:MenuItemShape
+    a sh:NodeShape ;
+    sh:targetClass sch:MenuItem ;
+    sh:property [
+        sh:path sch:menuId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sch:allergenInfoStatus ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "declared" "unreported" ) ;
+        sh:message "[V5] 알레르겐 표기 상태는 'declared' 또는 'unreported'만 허용됩니다." ;
+    ] ;
+    sh:property [
+        sh:path smi:providesFoodProduct ;
+        sh:class fp:FoodProduct ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sch:hasAlternativeMenu ;
+        sh:class sch:MenuItem ;
+        sh:message "[V7] 대체 메뉴(sch:hasAlternativeMenu)의 대상은 sch:MenuItem이어야 합니다." ;
+    ] .
+
+# 5. Layer 3: 한국형 알레르겐 (CQ N2, N3, N4 + 위키데이터 연합 질의)
+shapes:KoreanAllergenShape
+    a sh:NodeShape ;
+    sh:targetClass ka:KoreanAllergen ;
+    sh:property [
+        sh:path ka:displayCode ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 19 ;
+        sh:message "[V8] 법정 표시번호(ka:displayCode)는 1~19 사이의 정수여야 합니다." ;
+    ] ;
+    sh:property [
+        sh:path rdfs:seeAlso ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:pattern "^http://www\\.wikidata\\.org/entity/Q[0-9]+$" ;
+        sh:message "[V10] 위키데이터 연계(rdfs:seeAlso)는 http://www.wikidata.org/entity/Q... 형식의 IRI여야 합니다." ;
+    ] .
+
+# 6. Layer 3: 알레르겐 표시 선언 (CQ N2, N4, N5)
+shapes:AllergenDeclarationShape
+    a sh:NodeShape ;
+    sh:targetClass ka:AllergenDeclaration ;
+    sh:property [
+        sh:path ka:declaresAllergen ;
+        sh:class ka:KoreanAllergen ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ka:declarationText ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+# 7. Layer 4: 식품 제품 제약 (CQ N1, N2, N5 - 원재료·사실·주장 층위 타입 검증)
+shapes:FoodProductShape
+    a sh:NodeShape ;
+    sh:targetClass fp:FoodProduct ;
+    sh:property [
+        sh:path fp:hasIngredient ;
+        sh:class fp:FoodProduct ;
+        sh:message "원재료(fp:hasIngredient)의 대상은 fp:FoodProduct여야 합니다." ;
+    ] ;
+    sh:property [
+        sh:path smi:hasAllergenDeclaration ;
+        sh:class ka:AllergenDeclaration ;
+        sh:message "알레르겐 표시 선언(smi:hasAllergenDeclaration)의 대상은 ka:AllergenDeclaration이어야 합니다." ;
+    ] ;
+    sh:property [
+        sh:path smi:containsAllergen ;
+        sh:class ka:KoreanAllergen ;
+        sh:message "[V9] 실제 함유 알레르겐(smi:containsAllergen)의 대상은 ka:KoreanAllergen이어야 합니다(주장 객체 혼동 금지)." ;
+    ] .
+
+# 8. Layer 4: 복합 식재료 제품 제약 (CQ N1)
+shapes:CompoundFoodProductShape
+    a sh:NodeShape ;
+    sh:targetClass fp:CompoundFoodProduct ;
+    sh:property [
+        sh:path fp:hasComponent ;
+        sh:class fp:FoodProduct ;
+        sh:minCount 1 ;
+        sh:message "[V6] 복합 식재료 제품(fp:CompoundFoodProduct)은 최소 1개 이상의 구성성분(fp:hasComponent)이 필수입니다." ;
+    ] .

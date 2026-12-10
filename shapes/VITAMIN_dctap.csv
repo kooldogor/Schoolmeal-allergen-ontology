@@ -1,0 +1,22 @@
+﻿shapeID,shapeLabel,propertyID,propertyLabel,mandatory,repeatable,valueNodeType,valueDataType,valueConstraint,valueConstraintType,valueShape,note
+shapes:StudentShape,학생 (stu:Student),stu:neisStudentId,나이스 학생 고유 ID,true,false,literal,xsd:string,,,,[V1] CQ N3: 학생당 정확히 1개 필수
+,,stu:studentAllergyCode,학생 알레르기 코드 (0 또는 1~19),true,true,literal,xsd:integer,0..19,range,,[V2/V3] CQ N3: 0(해당없음) 단독 vs 1~19(보유) 상호 배타(sh:xone)
+,,smi:attendsSchool,소속 학교,true,false,IRI,,sch:School,class,shapes:SchoolShape,CQ N3/N4: 학생은 소속 학교 1곳에 연결
+,,smi:avoidsAllergen,회피 대상 알레르겐,false,true,IRI,,ka:KoreanAllergen,class,shapes:KoreanAllergenShape,"[V2/V3] CQ N3: 코드 1~19 보유 시 min 1, 코드 0일 때 max 0"
+shapes:SchoolShape,학교 (sch:School),sch:neisSchoolCode,나이스 표준학교코드,true,false,literal,xsd:string,^[0-9]{7}$,pattern,,[V4] CQ N4: 7자리 숫자 문자열 필수
+,,sch:hasMealPlan,운영 급식 식단,true,true,IRI,,sch:MealPlan,class,shapes:MealPlanShape,CQ N4: 학교는 최소 1개 이상 급식 식단 연결 필수
+shapes:MealPlanShape,급식 식단 (sch:MealPlan),sch:mealDate,급식일자,true,false,literal,xsd:date,,,,CQ N3/N4: YYYY-MM-DD 형식 날짜 1개 필수
+,,sch:hasMealType,식사 구분,true,false,IRI,,sch:MealType,class,,CQ N4: 조식·중식·석식 중 1개 필수
+,,sch:includesMenuItem,포함 급식 메뉴,true,true,IRI,,sch:MenuItem,class,shapes:MenuItemShape,CQ N3/N4: 식단당 최소 1개 이상 메뉴 포함
+shapes:MenuItemShape,급식 메뉴 (sch:MenuItem),sch:menuId,메뉴 식별자,true,false,literal,xsd:string,,,,CQ N1~N5: 고유 메뉴 ID 1개 필수
+,,sch:allergenInfoStatus,알레르겐 표기 상태,true,false,literal,xsd:string,declared unreported,picklist,,[V5] CQ N2/N4/N5: 'declared' 또는 'unreported'만 허용
+,,smi:providesFoodProduct,제공 식품 제품,true,true,IRI,,fp:FoodProduct,class,shapes:FoodProductShape,CQ N1~N5: 메뉴가 제공하는 식품 제품 최소 1개 필수
+,,sch:hasAlternativeMenu,대체 메뉴 후보,false,true,IRI,,sch:MenuItem,class,shapes:MenuItemShape,[V7] CQ N3 확장: 대체 메뉴 대상은 sch:MenuItem 필수
+shapes:KoreanAllergenShape,한국형 알레르겐 (ka:KoreanAllergen),ka:displayCode,알레르겐 표시번호,true,false,literal,xsd:integer,1..19,range,,[V8] CQ N2/N3/N4: 법정 표시번호 1~19 정수 필수
+,,rdfs:seeAlso,위키데이터 연계 IRI,true,true,IRI,,^http://www\.wikidata\.org/entity/Q[0-9]+$,pattern,,[V10] 연합 질의: http://www.wikidata.org/entity/Q... 형식 IRI 필수
+shapes:AllergenDeclarationShape,알레르겐 표시 선언 (ka:AllergenDeclaration),ka:declaresAllergen,선언 대상 알레르겐,true,true,IRI,,ka:KoreanAllergen,class,shapes:KoreanAllergenShape,CQ N2/N4/N5: 표시 선언이 지칭하는 한국형 알레르겐 최소 1개 필수
+,,ka:declarationText,식단표 표시 문구,true,false,literal,xsd:string,,,,CQ N4: 식단표 원문 표기 문자열 1개 필수
+shapes:FoodProductShape,식품 제품 (fp:FoodProduct),fp:hasIngredient,사용 원재료,false,true,IRI,,fp:FoodProduct,class,shapes:FoodProductShape,"CQ N1/N5: 원재료 미등록 메뉴(N5) 허용 위해 optional, 등록 시 타입 검증"
+,,smi:hasAllergenDeclaration,식단표 알레르겐 표시 선언(주장),false,true,IRI,,ka:AllergenDeclaration,class,shapes:AllergenDeclarationShape,CQ N2/N4/N5: 주장 층위 객체 타입 검증
+,,smi:containsAllergen,실제 함유 알레르겐(사실),false,true,IRI,,ka:KoreanAllergen,class,shapes:KoreanAllergenShape,[V9] CQ N2/N3: 사실 층위와 주장 층위 혼동 방지
+shapes:CompoundFoodProductShape,복합 식재료 제품 (fp:CompoundFoodProduct),fp:hasComponent,세부 구성성분,true,true,IRI,,fp:FoodProduct,class,shapes:FoodProductShape,[V6] CQ N1: 복합 식재료는 최소 1개 이상 구성성분 필수

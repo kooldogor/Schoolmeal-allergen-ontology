@@ -1,0 +1,104 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix stu:  <https://w3id.org/school-meal/student#> .
+@prefix sch:  <https://w3id.org/school-meal/school#> .
+@prefix ka:   <https://w3id.org/school-meal/korean-allergen#> .
+@prefix fp:   <https://w3id.org/school-meal/food-product#> .
+@prefix smi:  <https://w3id.org/school-meal/integration#> .
+@prefix data: <https://w3id.org/school-meal/data#> .
+
+# =====================================================================
+# 참조용 정상 개체 스텁 (원본 KG와 분리해 단독 실행 시 불필요한 오탐 방지)
+# =====================================================================
+data:school_incheon_cheongna_ms a sch:School ;
+    sch:neisSchoolCode "0000000"^^xsd:string ;
+    sch:hasMealPlan data:plan_20210202 .
+
+data:mealType_lunch a sch:MealType, sch:Lunch .
+
+data:plan_20210202 a sch:MealPlan ;
+    sch:mealDate "2021-02-02"^^xsd:date ;
+    sch:hasMealType data:mealType_lunch ;
+    sch:includesMenuItem data:menu_M00017 .
+
+data:menu_M00017 a sch:MenuItem ;
+    sch:menuId "M00017"^^xsd:string ;
+    sch:allergenInfoStatus "declared"^^xsd:string ;
+    smi:providesFoodProduct data:product_M00017 .
+
+data:product_M00017 a fp:FoodProduct .
+data:prod_alt_menu_rice_ball_beef a fp:FoodProduct .
+
+ka:allergen02 a ka:KoreanAllergen ;
+    ka:displayCode 2 ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q8495> .
+
+ka:allergen05 a ka:KoreanAllergen ;
+    ka:displayCode 5 ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q11006> .
+
+data:decl_M00017_05 a ka:AllergenDeclaration ;
+    ka:declaresAllergen ka:allergen05 ;
+    ka:declarationText "5. 대두"^^xsd:string .
+
+# =====================================================================
+# 의도적 위반 시험 데이터 10종 (V1 ~ V10)
+# =====================================================================
+
+# [V1] StudentShape: data:student_A 복사 후 필수 속성 stu:neisStudentId 삭제
+data:bad_student_V1 a stu:Student, stu:AllergicStudent ;
+    stu:studentAllergyCode 5 ;
+    smi:attendsSchool data:school_incheon_cheongna_ms ;
+    smi:avoidsAllergen ka:allergen05 .
+
+# [V2] StudentShape: data:student_A 복사 후 알레르기 코드 0(해당없음)과 5(대두) 혼재 (sh:xone 위반)
+data:bad_student_V2 a stu:Student, stu:AllergicStudent ;
+    stu:neisStudentId "STU-BAD-002"^^xsd:string ;
+    stu:studentAllergyCode 0, 5 ;
+    smi:attendsSchool data:school_incheon_cheongna_ms ;
+    smi:avoidsAllergen ka:allergen05 .
+
+# [V3] StudentShape: data:student_C 복사 후 해당없음(코드 0) 학생에 smi:avoidsAllergen 추가 (sh:xone 위반)
+data:bad_student_V3 a stu:Student, stu:AllergyFreeStudent ;
+    stu:neisStudentId "STU-BAD-003"^^xsd:string ;
+    stu:studentAllergyCode 0 ;
+    smi:attendsSchool data:school_incheon_cheongna_ms ;
+    smi:avoidsAllergen ka:allergen02 .
+
+# [V4] SchoolShape: data:school_seoul_yeouido_girls_hs 복사 후 7자리 숫자 코드를 영문자 혼합("ABC123")으로 변조
+data:bad_school_V4 a sch:School ;
+    sch:neisSchoolCode "ABC123"^^xsd:string ;
+    sch:hasMealPlan data:plan_20210202 .
+
+# [V5] MenuItemShape: data:menu_M00017 복사 후 sch:allergenInfoStatus를 허용 목록 외 값("unknown")으로 변조
+data:bad_menu_V5 a sch:MenuItem ;
+    sch:menuId "BAD-005"^^xsd:string ;
+    sch:allergenInfoStatus "unknown"^^xsd:string ;
+    smi:providesFoodProduct data:prod_alt_menu_rice_ball_beef .
+
+# [V6] CompoundFoodProductShape: data:prod_mayonnaise 복사 후 필수 구성성분(fp:hasComponent) 삭제
+data:bad_compound_V6 a fp:FoodProduct, fp:CompoundFoodProduct ;
+    rdfs:label "성분 누락 소스"@ko .
+
+# [V7] MenuItemShape: data:menu_M00017 복사 후 sch:hasAlternativeMenu 대상에 sch:MenuItem이 아닌 fp:FoodProduct 연결
+data:bad_menu_V7 a sch:MenuItem ;
+    sch:menuId "BAD-007"^^xsd:string ;
+    sch:allergenInfoStatus "declared"^^xsd:string ;
+    smi:providesFoodProduct data:product_M00017 ;
+    sch:hasAlternativeMenu data:prod_alt_menu_rice_ball_beef .
+
+# [V8] KoreanAllergenShape: ka:allergen01 복사 후 ka:displayCode를 법정 범위(1~19) 초과 값(25)으로 변조
+data:bad_allergen_V8 a ka:KoreanAllergen ;
+    ka:displayCode 25 ;
+    rdfs:seeAlso <http://www.wikidata.org/entity/Q93189> .
+
+# [V9] FoodProductShape: 사실 층위(smi:containsAllergen)에 ka:KoreanAllergen 대신 주장 층위(ka:AllergenDeclaration)를 잘못 연결
+data:bad_food_V9 a fp:FoodProduct ;
+    rdfs:label "층위 혼동 식품"@ko ;
+    smi:containsAllergen data:decl_M00017_05 .
+
+# [V10] KoreanAllergenShape: 위키데이터 entity IRI 대신 브라우저 주소(https://www.wikidata.org/wiki/...) 입력
+data:bad_allergen_V10 a ka:KoreanAllergen ;
+    ka:displayCode 1 ;
+    rdfs:seeAlso <https://www.wikidata.org/wiki/Q93189> .

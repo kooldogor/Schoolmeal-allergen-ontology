@@ -1,0 +1,30 @@
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ka:     <https://w3id.org/school-meal/korean-allergen#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?code ?ourLabelKo ?ourLabelEn ?wdEntity ?wdLabelKo ?wdLabelEn ?wdDescKo
+WHERE {
+  ?allergen a ka:KoreanAllergen ;
+            ka:displayCode ?code ;
+            rdfs:label ?ourLabelKo ;
+            rdfs:label ?ourLabelEn ;
+            rdfs:seeAlso ?wdEntity .
+  FILTER(LANG(?ourLabelKo) = "ko")
+  FILTER(LANG(?ourLabelEn) = "en")
+
+  SERVICE <https://query.wikidata.org/sparql> {
+    OPTIONAL {
+      ?wdEntity rdfs:label ?wdLabelKo .
+      FILTER(LANG(?wdLabelKo) = "ko")
+    }
+    OPTIONAL {
+      ?wdEntity rdfs:label ?wdLabelEn .
+      FILTER(LANG(?wdLabelEn) = "en")
+    }
+    OPTIONAL {
+      ?wdEntity schema:description ?wdDescKo .
+      FILTER(LANG(?wdDescKo) = "ko")
+    }
+  }
+}
+ORDER BY ?code
