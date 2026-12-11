@@ -177,13 +177,23 @@
       margin: 0;
     }
 
-    ul {
-      margin: 0;
-      padding-left: 1.25rem;
+    .file-links {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
-    li {
-      margin-bottom: 0.45rem;
+    .file-link {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fcfdfe;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     footer {
@@ -203,10 +213,10 @@
         대한민국 학교급식 19종 알레르기 표시체계와 복합 식재료 원재료·구성성분 추적을 위해 설계한 모듈러 온톨로지 및 지식그래프 산출물 안내 페이지입니다.
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="../README.md">README 보기</a>
-        <a class="btn btn-secondary" href="../report/evaluation_report.md">평가 리포트 보기</a>
-        <a class="btn btn-secondary" href="../shapes/VITAMIN_shapes.ttl">SHACL 셰이프</a>
-        <a class="btn btn-secondary" href="../report/wikidata_federated.rq">Wikidata 질의</a>
+        <a class="btn btn-primary" href="https://github.com/kooldogor/Schoolmeal-allergen-ontology/blob/main/README.md" target="_blank" rel="noopener">README 보기</a>
+        <a class="btn btn-secondary" href="https://github.com/kooldogor/Schoolmeal-allergen-ontology/blob/main/ontology/VITAMIN-ext.ttl" target="_blank" rel="noopener">통합 온톨로지 (.ttl)</a>
+        <a class="btn btn-secondary" href="https://github.com/kooldogor/Schoolmeal-allergen-ontology/blob/main/shapes/VITAMIN-shapes.ttl" target="_blank" rel="noopener">SHACL 셰이프</a>
+        <a class="btn btn-secondary" href="https://github.com/kooldogor/Schoolmeal-allergen-ontology/blob/main/report/wikidata_federated.rq" target="_blank" rel="noopener">Wikidata 질의</a>
       </div>
     </div>
   </header>
@@ -247,19 +257,19 @@
           <tbody>
             <tr>
               <td><strong>OntoClean</strong></td>
-              <td>클래스 강성(<code>R</code>), 정체성(<code>I</code>), 단일성(<code>O</code>), 의존성(<code>U</code>) 메타속성을 검토하고, 식단표 표시 주장과 실제 함유·성분 사실을 분리했습니다.</td>
+              <td>클래스 강성(<code>R</code>), 정체성(<code>I</code>), 단일성(<code>O</code>), 의존성(<code>U</code>) 메타속성을 검토하고, 식단표 표시 주장과 실제 함유·성분 사실을 분리했습니다. (<code>report/onto클린(나현석).pdf</code>)</td>
             </tr>
             <tr>
               <td><strong>OOPS!</strong></td>
-              <td>스키마 정합성 이슈를 반영하고, <code>P04</code>(<code>gs1:Product</code> 경량 참조 스텁) 및 <code>P13</code>(비대칭성·상위 속성 역관계·SPARQL 역경로 활용으로 인한 불필요 역속성 배제)을 오탐으로 정리했습니다.</td>
+              <td>스키마 정합성 이슈를 반영하고, <code>P04</code>(<code>gs1:Product</code> 경량 참조 스텁) 및 <code>P13</code>(비대칭성·상위 속성 역관계·SPARQL 역경로 활용으로 인한 불필요 역속성 배제)을 오탐으로 정리했습니다. (<code>report/oops반박.md</code>, <code>report/images/웁스결과.png</code>)</td>
             </tr>
             <tr>
               <td><strong>SHACL 검증</strong></td>
-              <td>역량질문(<code>CQ N1~N5</code>) 대응 8개 셰이프(<code>shapes/VITAMIN_shapes.ttl</code>)로 정상 그래프 및 위반 시험 데이터(<code>V1~V10</code>)를 검증했습니다.</td>
+              <td>역량질문(<code>CQ N1~N5</code>) 대응 셰이프(<code>shapes/VITAMIN-shapes.ttl</code>)로 정상 그래프 및 위반 시험 데이터를 검증했습니다. (<code>report/images/쉐클결과.png</code>, <code>report/images/쉐클결과-위반.png</code>)</td>
             </tr>
             <tr>
               <td><strong>Wikidata 연합 질의</strong></td>
-              <td>19종 알레르겐(<code>ka:allergen01</code>~<code>ka:allergen19</code>)의 <code>rdfs:seeAlso</code> 링크를 통해 Wikidata 국문·영문 라벨 및 국문 설명을 비교 분석했습니다(<code>report/wikidata_federated_result.csv</code>).</td>
+              <td>19종 알레르겐의 <code>rdfs:seeAlso</code> 링크를 통해 Wikidata 국문·영문 라벨 및 국문 설명을 비교 분석했습니다. (<code>report/위키데이터 연합질의.md</code>, <code>report/wikidata_federated_result.csv</code>)</td>
             </tr>
           </tbody>
         </table>
@@ -278,22 +288,37 @@
           </div>
           <div class="card">
             <h3>나현석</h3>
-            <p>전체 아키텍처 통합(<code>VITAMIN_ext.ttl</code>), OOPS! 오탐(<code>P04</code>, <code>P13</code>) 정리, DCTAP/SHACL 검증, 평가 리포트 및 GitHub Pages 발행</p>
+            <p>전체 아키텍처 통합(<code>ontology/VITAMIN-ext.ttl</code>), OOPS! 오탐(<code>P04</code>, <code>P13</code>) 정리, DCTAP/SHACL 검증, 평가 리포트 및 GitHub Pages 발행</p>
           </div>
         </div>
       </section>
 
       <section>
-        <h2>4. 주요 파일 경로</h2>
+        <h2>4. 저장소 파일 경로</h2>
         <pre>docs/index.html
-ontology/VITAMIN_ext.ttl
-shapes/VITAMIN_shapes.ttl
+ontology/VITAMIN-ext.ttl
+ontology/modules/
+shapes/VITAMIN-shapes.ttl
 shapes/VITAMIN_dctap.csv
-shapes/test/VITAMIN_violations.ttl
-report/evaluation_report.md
-report/cq_N1_N5.rq
+shapes/test/
+report/cq-1-5.rq
+report/onto클린(나현석).pdf
+report/oops반박.md
 report/wikidata_federated.rq
-report/wikidata_federated_result.csv</pre>
+report/wikidata_federated_result.csv
+report/wikidata_federated_result.png
+report/위키데이터 연합질의.md
+report/images/쉐클결과.png
+report/images/쉐클결과-위반.png
+report/images/웁스결과.png
+report/images/wikidata_federated_result.csv
+README.md</pre>
+        <div class="file-links">
+          <a class="file-link" href="https://github.com/kooldogor/Schoolmeal-allergen-ontology/blob/main/report/cq-1-5.rq" target="_blank" rel="noopener">cq-1-5.rq</a>
+          <a class="file-link" href="https://github.com/kooldogor/Schoolmeal-allergen-ontology/blob/main/report/oops%EB%B0%98%EB%B0%95.md" target="_blank" rel="noopener">oops반박.md</a>
+          <a class="file-link" href="https://github.com/kooldogor/Schoolmeal-allergen-ontology/blob/main/report/%EC%9C%84%ED%82%A4%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%97%B0%ED%95%A9%EC%A7%88%EC%9D%98.md" target="_blank" rel="noopener">위키데이터 연합질의.md</a>
+          <a class="file-link" href="https://github.com/kooldogor/Schoolmeal-allergen-ontology/blob/main/shapes/VITAMIN_dctap.csv" target="_blank" rel="noopener">VITAMIN_dctap.csv</a>
+        </div>
       </section>
     </div>
   </main>
