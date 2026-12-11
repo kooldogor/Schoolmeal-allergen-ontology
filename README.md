@@ -31,7 +31,7 @@ Schoolmeal-allergen-ontology/
     ├── wikidata_federated.rq       # Wikidata 연합 질의(SERVICE) SPARQL 쿼리
     ├── wikidata_federated_result.csv
     └── images/                     # 검증 결과 및 연합 질의 스크린샷
-
+```
 ## 2. 팀원 및 각자의 역할 (Team VITAMIN)
 
 | 팀원 | 담당 영역 | 주요 수행 내용 |
