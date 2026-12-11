@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학교급식 알레르기 4-Layer 온톨로지 및 지식그래프 | Team VITAMIN</title>
+  <style>
+    :root {
+      --bg: #f7f9fb;
+      --surface: #ffffff;
+      --text: #16202a;
+      --muted: #52606d;
+      --accent: #0f6cbd;
+      --accent-soft: #e8f2fc;
+      --border: #d9e2ec;
+      --code-bg: #102a43;
+      --code-text: #f0f4f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b3954 0%, #0f6cbd 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 3rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.25rem 0.85rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: 2rem;
+      line-height: 1.3;
+    }
+
+    .lead {
+      margin: 0 0 1.5rem;
+      font-size: 1.05rem;
+      color: #e6f0fa;
+      max-width: 780px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0b3954;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    main {
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      background: #fcfdfe;
+    }
+
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    code {
+      background: #eef3f8;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-bottom: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Team VITAMIN · 4-Layer Modular Ontology &amp; Knowledge Graph</div>
+      <h1>학교급식 알레르기 4-Layer 온톨로지 및 지식그래프</h1>
+      <p class="lead">
+        대한민국 학교급식 19종 알레르기 표시체계와 복합 식재료 원재료·구성성분 추적을 위해 설계한 모듈러 온톨로지 및 지식그래프 산출물 안내 페이지입니다.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../README.md">README 보기</a>
+        <a class="btn btn-secondary" href="../report/evaluation_report.md">평가 리포트 보기</a>
+        <a class="btn btn-secondary" href="../shapes/VITAMIN_shapes.ttl">SHACL 셰이프</a>
+        <a class="btn btn-secondary" href="../report/wikidata_federated.rq">Wikidata 질의</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section>
+        <h2>1. 4-Layer + 브리지(smi:) 구조</h2>
+        <div class="grid-4">
+          <div class="card">
+            <h3>Layer 1 · 학생 (stu:)</h3>
+            <p>학생 정보 및 알레르기 보유 여부에 따른 회피 알레르겐 연결 구조를 모델링합니다.</p>
+          </div>
+          <div class="card">
+            <h3>Layer 2 · 급식·메뉴 (sch:)</h3>
+            <p>학교, 급식 식단, 메뉴 항목, 대체 메뉴 추천 등 학교급식 운영 맥락을 다룹니다.</p>
+          </div>
+          <div class="card">
+            <h3>Layer 3 · 알레르겐·표시 (ka:)</h3>
+            <p>법정 1~19 표시번호 기반 알레르겐과 식단표 표시 선언(<code>AllergenDeclaration</code>)을 정의합니다.</p>
+          </div>
+          <div class="card">
+            <h3>Layer 4 · 식품·원재료 (fp:)</h3>
+            <p>식품 제품, 복합 식재료 구성성분(<code>hasComponent</code>), 원재료 추적 및 브리지(<code>smi:</code>)를 연결합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. 평가 및 검증 요약</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">평가 영역</th>
+              <th style="width: 78%;">핵심 내용 및 산출물</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OntoClean</strong></td>
+              <td>클래스 강성(<code>R</code>), 정체성(<code>I</code>), 단일성(<code>O</code>), 의존성(<code>U</code>) 메타속성을 검토하고, 식단표 표시 주장과 실제 함유·성분 사실을 분리했습니다.</td>
+            </tr>
+            <tr>
+              <td><strong>OOPS!</strong></td>
+              <td>스키마 정합성 이슈를 반영하고, <code>P04</code>(<code>gs1:Product</code> 경량 참조 스텁) 및 <code>P13</code>(비대칭성·상위 속성 역관계·SPARQL 역경로 활용으로 인한 불필요 역속성 배제)을 오탐으로 정리했습니다.</td>
+            </tr>
+            <tr>
+              <td><strong>SHACL 검증</strong></td>
+              <td>역량질문(<code>CQ N1~N5</code>) 대응 8개 셰이프(<code>shapes/VITAMIN_shapes.ttl</code>)로 정상 그래프 및 위반 시험 데이터(<code>V1~V10</code>)를 검증했습니다.</td>
+            </tr>
+            <tr>
+              <td><strong>Wikidata 연합 질의</strong></td>
+              <td>19종 알레르겐(<code>ka:allergen01</code>~<code>ka:allergen19</code>)의 <code>rdfs:seeAlso</code> 링크를 통해 Wikidata 국문·영문 라벨 및 국문 설명을 비교 분석했습니다(<code>report/wikidata_federated_result.csv</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>3. 팀원 역할 (Team VITAMIN)</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>양효진</h3>
+            <p>기본 온톨로지 구조 검토, 인스턴스 데이터 입력, 한국형 19종 알레르겐 Wikidata 연계 및 엔티티 생성</p>
+          </div>
+          <div class="card">
+            <h3>최소연</h3>
+            <p>OntoClean 검증 및 발표, 역량질문(<code>CQ N1~N5</code>) SPARQL 구문 검토, Wikidata 병합 정합성 검증</p>
+          </div>
+          <div class="card">
+            <h3>나현석</h3>
+            <p>전체 아키텍처 통합(<code>VITAMIN_ext.ttl</code>), OOPS! 오탐(<code>P04</code>, <code>P13</code>) 정리, DCTAP/SHACL 검증, 평가 리포트 및 GitHub Pages 발행</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. 주요 파일 경로</h2>
+        <pre>docs/index.html
+ontology/VITAMIN_ext.ttl
+shapes/VITAMIN_shapes.ttl
+shapes/VITAMIN_dctap.csv
+shapes/test/VITAMIN_violations.ttl
+report/evaluation_report.md
+report/cq_N1_N5.rq
+report/wikidata_federated.rq
+report/wikidata_federated_result.csv</pre>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Schoolmeal Allergen Ontology · Team VITAMIN
+    </div>
+  </footer>
+</body>
+</html>
