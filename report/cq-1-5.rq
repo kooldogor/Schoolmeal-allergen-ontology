@@ -1,0 +1,119 @@
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX stu:     <https://w3id.org/school-meal/student#>
+PREFIX sch:     <https://w3id.org/school-meal/school#>
+PREFIX ka:      <https://w3id.org/school-meal/korean-allergen#>
+PREFIX fp:      <https://w3id.org/school-meal/food-product#>
+PREFIX smi:     <https://w3id.org/school-meal/integration#>
+PREFIX data:    <https://w3id.org/school-meal/data#>
+
+# =====================================================================
+# [N1] 급식 메뉴에 사용된 원재료(fp:hasIngredient)와 복합 식재료 세부 구성성분(fp:hasComponent) 추적
+# =====================================================================
+SELECT ?menu ?menuLabel ?product ?ingredient ?component
+WHERE {
+  ?menu a sch:MenuItem ;
+        smi:providesFoodProduct ?product .
+  OPTIONAL { ?menu rdfs:label ?menuLabel . }
+  OPTIONAL { ?product fp:hasIngredient ?ingredient . }
+  OPTIONAL {
+    ?product (fp:hasIngredient|fp:hasComponent)+ ?component .
+  }
+}
+ORDER BY ?menu ?product ?ingredient ?component
+LIMIT 50;
+
+
+# =====================================================================
+# [N2] 급식 메뉴의 식단표 표시 선언(smi:hasAllergenDeclaration / ka:declaresAllergen)과
+#      실제 원재료·성분 기반 알레르겐(smi:containsAllergen) 비교
+# =====================================================================
+SELECT ?menu ?menuLabel ?status ?product ?declaredAllergen ?actualAllergen
+WHERE {
+  ?menu a sch:MenuItem ;
+        smi:providesFoodProduct ?product .
+  OPTIONAL { ?menu rdfs:label ?menuLabel . }
+  OPTIONAL { ?menu sch:allergenInfoStatus ?status . }
+  OPTIONAL {
+    ?product smi:hasAllergenDeclaration ?decl .
+    ?decl ka:declaresAllergen ?declaredAllergen .
+  }
+  OPTIONAL {
+    { ?product smi:containsAllergen ?actualAllergen . }
+    UNION
+    {
+      ?product (fp:hasIngredient|fp:hasComponent)+ ?subItem .
+      ?subItem smi:containsAllergen ?actualAllergen .
+    }
+  }
+}
+ORDER BY ?menu ?product
+LIMIT 50;
+
+
+# =====================================================================
+# [N3] 알레르기 보유 학생(stu:AllergicStudent)이 회피해야 할 급식 메뉴 및 알레르겐 조회
+# =====================================================================
+SELECT ?student ?avoidAllergen ?allergenCode ?school ?mealPlan ?menu ?menuLabel
+WHERE {
+  ?student a stu:AllergicStudent ;
+           smi:avoidsAllergen ?avoidAllergen ;
+           smi:attendsSchool ?school .
+  OPTIONAL { ?avoidAllergen ka:displayCode ?allergenCode . }
+  ?school sch:hasMealPlan ?mealPlan .
+  ?mealPlan sch:includesMenuItem ?menu .
+  ?menu smi:providesFoodProduct ?product .
+  {
+    ?product smi:containsAllergen ?avoidAllergen .
+  }
+  UNION
+  {
+    ?product (fp:hasIngredient|fp:hasComponent)+ ?subItem .
+    ?subItem smi:containsAllergen ?avoidAllergen .
+  }
+  OPTIONAL { ?menu rdfs:label ?menuLabel . }
+}
+ORDER BY ?student ?mealPlan ?menu
+LIMIT 50;
+
+
+# =====================================================================
+# [N4] 학교 급식 식단·메뉴별 알레르겐 표시 선언 및 표시 문구(ka:declarationText) 조회
+# =====================================================================
+SELECT ?school ?schoolCode ?mealPlan ?mealDate ?menu ?menuLabel ?declaredAllergen ?declText
+WHERE {
+  ?school a sch:School ;
+          sch:neisSchoolCode ?schoolCode ;
+          sch:hasMealPlan ?mealPlan .
+  OPTIONAL { ?mealPlan sch:mealDate ?mealDate . }
+  ?mealPlan sch:includesMenuItem ?menu .
+  OPTIONAL { ?menu rdfs:label ?menuLabel . }
+  ?menu smi:providesFoodProduct ?product .
+  OPTIONAL {
+    ?product smi:hasAllergenDeclaration ?decl .
+    OPTIONAL { ?decl ka:declaresAllergen ?declaredAllergen . }
+    OPTIONAL { ?decl ka:declarationText ?declText . }
+  }
+}
+ORDER BY ?school ?mealDate ?menu
+LIMIT 50;
+
+
+# =====================================================================
+# [N5] 알레르겐 표시 선언(smi:hasAllergenDeclaration)은 있으나
+#      원재료(fp:hasIngredient) 및 세부 구성성분(fp:hasComponent) 정보가 없는 메뉴 탐색
+# =====================================================================
+SELECT ?menu ?menuLabel ?product ?decl
+WHERE {
+  ?menu a sch:MenuItem ;
+        smi:providesFoodProduct ?product .
+  ?product smi:hasAllergenDeclaration ?decl .
+  FILTER NOT EXISTS { ?product fp:hasIngredient ?ing . }
+  FILTER NOT EXISTS { ?product fp:hasComponent ?comp . }
+  OPTIONAL { ?menu rdfs:label ?menuLabel . }
+}
+ORDER BY ?menu ?product
+LIMIT 50;
